@@ -1,7 +1,6 @@
 # This is the main binary. List your C files here.
 add_executable(hello_freertos
     hello_freertos.c
-    hello_freertos_helpers.c
     )
 target_include_directories(hello_freertos PRIVATE
     ${UNITY_PATH}/src
