@@ -22,8 +22,8 @@ void main_task(__unused void *params)
     xTaskCreate(other_task, "Sec_Thread", 
         configMINIMAL_STACK_SIZE, NULL, tskIDLE_PRIORITY + 1UL, NULL);
 
-   // xTaskCreate(other_task, "Third_Thread", 
-   //     configMINIMAL_STACK_SIZE, NULL, tskIDLE_PRIORITY + 1UL, NULL);
+    xTaskCreate(other_task, "Third_Thread", 
+        configMINIMAL_STACK_SIZE, NULL, tskIDLE_PRIORITY + 1UL, NULL);
     
     while (1) {
         toggle = !toggle;
@@ -52,4 +52,12 @@ measured an average period of 9.999ms
 Holding this average would cause the drift over an hour to be 
 off by about 360ms
 
+
+Activity 2
+
+found an almost perfect 2ms period from the task delay with a second thread
+
+With the 3rd thread I found a period averageing about 3.999ms close to a 4ms
+period. This is due to having to delay for 2 threads instead of just one.
 */
+
