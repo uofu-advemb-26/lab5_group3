@@ -74,6 +74,24 @@ include_directories(${CMAKE_CURRENT_LIST_DIR}/include)
 # The main executable is defined inside the src directory.
 add_subdirectory(src)
 
+# Lab 5: sleep_ms timing program
+add_executable(sleep sleep.c)
+target_link_libraries(sleep PRIVATE pico_stdlib)
+pico_enable_stdio_usb(sleep 1)
+pico_add_extra_outputs(sleep)
+
+# Lab 5: FreeRTOS vTaskDelay timing program
+add_executable(task_delay task_delay.c)
+target_link_libraries(task_delay PRIVATE pico_stdlib FreeRTOS-Kernel-Heap4)
+pico_enable_stdio_usb(task_delay 1)
+pico_add_extra_outputs(task_delay)
+
+# Lab 5: hardware repeating timer timing program
+add_executable(timer timer.c)
+target_link_libraries(timer PRIVATE pico_stdlib)
+pico_enable_stdio_usb(timer 1)
+pico_add_extra_outputs(timer)
+
 # The test configuration is inside the test directory.
 include(CTest)
 add_subdirectory(test)

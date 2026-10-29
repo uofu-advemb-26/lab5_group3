@@ -2,6 +2,11 @@
 #include <pico/stdlib.h>
 #include <pico/sync.h>
 
+
+#define OUT_PIN  16   // Set the measure pin to GPIO 16
+#define DELAY_MS 5   // toggles every 5 ms 100Hz
+
+
 int toggle = 1;
 bool timer_callback(__unused struct repeating_timer *t)
 {
@@ -32,3 +37,12 @@ int main(void)
     while(1) __nop();
     return 0;
 }
+
+
+/*
+Measurements done on analog discovery 2
+measured an average period of 9.997ms
+Holding this average would cause the drift over an hour to be 
+off by about 1080ms more than a second difference in realtime
+
+*/
