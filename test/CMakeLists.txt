@@ -1,4 +1,4 @@
-add_executable(mytest test_lab2.c  unity_config.c)
+add_executable(mytest test_lab2.c  unity_config.c )
 
 target_include_directories(mytest PRIVATE
     ${UNITY_PATH}/src
